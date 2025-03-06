@@ -425,3 +425,127 @@ LMA/VMA段的初始化和重定位是嵌入式系统启动过程中的关键步�
 4. 系统能够正常运行并访问所有需要的代码和数据
 
 这个过程是在C运行时环境完全建立之前执行的，为后续的C代码执行提供了必要的基础。
+
+-----------------
+# SCM2010 SoC 初始化代码分析
+
+`soc_init()` 函数是 SCM2010 芯片的 SoC 级初始化函数，负责在系统启动过程中对芯片的核心功能进行配置。这个函数执行了以下关键操作：
+
+## 1. 低功耗模式配置
+
+```c
+/* Clear enable CHIP SLEEP */
+v = readl(SMU(LOWPOWER_CTRL));
+v &= ~(1 << 14);
+writel(v, SMU(LOWPOWER_CTRL));
+```
+这段代码禁用了芯片的睡眠模式，确保系统在初始化阶段保持完全唤醒状态。
+
+## 2. 从休眠状态恢复
+
+```c
+/* Restore from Hibneration */
+v = readl(SMU(TOP_CFG));
+if (v & ( 1 << 5)) {
+    /* DCDC backup to 1.2V */
+    pmu_set_dcdc_volt(PMU_DCDC_1V2);
+
+    /* disable capless LDO low power mode */
+    v &= ~(1 << 5);
+    writel(v, SMU(TOP_CFG));
+
+    /* capless LDO backup to 0.8V */
+    pmu_set_dldo_volt(PMU_DLDO_0V8);
+}
+```
+这部分检测系统是否从休眠状态唤醒，如果是，则执行以下操作：
+- 将 DCDC 电压恢复到正常工作电压 1.2V
+- 禁用无电容 LDO 的低功耗模式
+- 将数字 LDO 电压设置为 0.8V
+
+这些步骤确保芯片从低功耗状态正确恢复到正常工作状态。
+
+## 3. 中断系统配置
+
+```c
+/* Enable interrupts (MEIE, MSIE) */
+set_csr(NDS_MIE, MIP_MEIP | MIP_MSIP);
+
+/* MTIP will be turned on in vPortSetupTimerInterrupt */
+
+/* Enable MIE in MSTATUS */
+set_csr(NDS_MSTATUS, MSTATUS_MIE);
+```
+这部分代码配置 RISC-V 处理器的中断系统：
+- 启用外部中断(MEIE)和软件中断(MSIE)
+- 注释指出定时器中断(MTIP)将在 FreeRTOS 的 `vPortSetupTimerInterrupt` 函数中启用
+- 在处理器状态寄存器(MSTATUS)中设置全局中断使能位(MIE)
+
+## 4. 看门狗配置
+
+```c
+/* Enable system reset by WDT2 */
+v = readl(SMU(TOP_CFG));
+writel(v | (1 << 2), SMU(TOP_CFG));
+```
+这段代码启用了看门狗定时器2(WDT2)的系统复位功能，这是一种安全机制，当系统挂起时可以自动重启系统。
+
+## 5. 外设初始化
+
+根据不同的配置选项，初始化各种外设：
+
+```c
+#ifdef CONFIG_BLE_NIMBLE_CTRL
+    extern void nimble_port_init(void);
+    nimble_port_init();
+#endif
+```
+如果启用了蓝牙低功耗(BLE)功能，初始化 NimBLE 蓝牙协议栈。
+
+```c
+#ifdef CONFIG_TINYUSB
+#ifndef CONFIG_BOOTROM
+    start_tusb();
+#endif
+#endif
+```
+如果启用了 TinyUSB 功能且不是在 bootrom 模式下，初始化 USB 子系统。
+
+```c
+#ifdef CONFIG_SDIO_NETIF
+extern int sdio_netif_init(void);
+    if (sdio_netif_init() < 0) {
+        printk("sdio_netif_init: error!\n");
+    }
+#endif
+```
+如果启用了 SDIO 网络接口，初始化 SDIO 网络驱动。
+
+## 6. 电源管理初始化
+
+```c
+pm_init();
+```
+初始化电源管理子系统，为后续的低功耗操作做准备。
+
+## 7. Flash 访问同步
+
+```c
+#ifdef CONFIG_SYNC_FLASH_ACCESS
+extern void scm2010_sync_init(void);
+    scm2010_sync_init();
+#endif
+```
+如果启用了 Flash 访问同步功能，初始化相关机制，这通常用于多核系统中协调对 Flash 的访问。
+
+## 总结
+
+`soc_init()` 函数是 SCM2010 芯片启动过程中的关键环节，它完成了以下任务：
+1. 配置芯片的电源管理系统
+2. 从低功耗状态恢复（如果适用）
+3. 设置中断系统
+4. 配置系统安全机制（看门狗）
+5. 初始化关键外设（BLE、USB、SDIO等）
+6. 设置电源管理和 Flash 访问机制
+
+这些初始化步骤为后续的应用程序运行提供了必要的硬件环境和系统服务。
