@@ -16,4 +16,4 @@
 
 [BLE]
 
-[DCDC， AON LDO， capless LDO]
+[DCDC, AON LDO, capless LDO, 32k rtc]
