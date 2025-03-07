@@ -15,3 +15,5 @@
 [Driver]
 
 [BLE]
+
+[DCDC， AON LDO， capless LDO]
