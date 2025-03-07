@@ -16,7 +16,7 @@
 
 [IPC]
 
-[Driver]
+[Driver/devfs]
 
 [Low Power]
 
