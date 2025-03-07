@@ -4,6 +4,8 @@
 
 [Bootloader](https://github.com/carlostyq1/Senscomm/wiki/Bootloader)
 
+[Pinmux](https://github.com/carlostyq1/Senscomm/wiki/pinmux)
+
 [测试设备学习：LA/射频]
 
 [Won/Jon/Luke的对话]
