@@ -2,7 +2,7 @@
 
 [Boot-Flow](https://github.com/carlostyq1/SW/wiki/Boot-Flow)
 
-[Bootload](https://github.com/carlostyq1/Senscomm/wiki/Bootloader)
+[Bootloader](https://github.com/carlostyq1/Senscomm/wiki/Bootloader)
 
 [测试设备学习：LA/射频]
 
