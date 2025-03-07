@@ -27,3 +27,7 @@
 
 ![image](https://github.com/user-attachments/assets/378bd038-c39e-408a-a64a-cb97540264c4)
 
+[切pin mux table]
+![image](https://github.com/user-attachments/assets/9cdb1bfd-887c-4dca-af5d-613e218008e1)
+
+
