@@ -22,3 +22,6 @@
 
 进hibernation 或者deep sleep 1后PIT的counter就掉了，而32K的counter一直在
  
+
+![image](https://github.com/user-attachments/assets/c3eb9891-e0a8-4ad5-8446-b69f1770f145)
+
