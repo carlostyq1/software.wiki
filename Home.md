@@ -6,6 +6,8 @@
 
 [Pinmux](https://github.com/carlostyq1/Senscomm/wiki/pinmux)
 
+[ADC](https://github.com/carlostyq1/Senscomm/wiki/ADC)
+
 [测试设备学习：LA/射频]
 
 [Won/Jon/Luke的对话]
