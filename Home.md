@@ -22,7 +22,7 @@
 
 [BLE]
 
-[DCDC, AON LDO, capless LDO, 32k rtc,  rtc与PIT的关系]
+[DCDC, AON LDO, capless LDO, 32k rtc,  rtc与PIT的关系](https://github.com/carlostyq1/software/wiki/%5BDCDC,-AON-LDO,-capless-LDO,-32k-rtc,-rtc%E4%B8%8EPIT%E7%9A%84%E5%85%B3%E7%B3%BB%5D)
 
 进hibernation 或者deep sleep 1后PIT的counter就掉了，而32K的counter一直在
  
