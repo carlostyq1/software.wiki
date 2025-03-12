@@ -1,6 +1,6 @@
 [Kconfig](https://github.com/carlostyq1/SW/wiki/Kconfig)
 
-[RAM](https://github.com/carlostyq1/software/wiki/RAM)
+[Flash & RAM](https://github.com/carlostyq1/software/wiki/RAM)
 
 [Boot-Flow](https://github.com/carlostyq1/SW/wiki/Boot-Flow)
 
