@@ -26,3 +26,8 @@ The total size of heap is 96K (N22 DLM) + 32K (D25 ILM) + 192K (D25 DLM) ~= 320K
 
 <image width=600 src="https://github.com/user-attachments/assets/71d64944-eaf2-405a-9cbf-a61052933554">
 <image width=600 src="https://github.com/user-attachments/assets/8c902d9c-95ef-4d06-aee6-4a3ffe64caec">
+
+
+# Flash Layout
+<image width=600 src="https://github.com/user-attachments/assets/4330e1ed-b3a1-49fc-b944-fea6fe7d2e1c">
+
