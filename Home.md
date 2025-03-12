@@ -1,5 +1,7 @@
 [Kconfig](https://github.com/carlostyq1/SW/wiki/Kconfig)
 
+[RAM](https://github.com/carlostyq1/software/wiki/RAM)
+
 [Boot-Flow](https://github.com/carlostyq1/SW/wiki/Boot-Flow)
 
 [Bootloader](https://github.com/carlostyq1/Senscomm/wiki/Bootloader)
