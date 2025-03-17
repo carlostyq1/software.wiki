@@ -27,6 +27,7 @@
 AON LDO 里面实际有2个LDO， 一个是iLR， 另外一个是qLR， iLR的输出比较stable， qLR的静态耗电低
  
 最初的设计是iLR负责active mode， qLR负责low power mode
+[RTC]
 
 ```
 
